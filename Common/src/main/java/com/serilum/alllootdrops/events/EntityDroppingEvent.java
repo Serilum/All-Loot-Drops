@@ -2,9 +2,9 @@ package com.serilum.alllootdrops.events;
 
 import com.serilum.alllootdrops.config.ConfigHandler;
 import com.serilum.alllootdrops.util.Util;
-import com.natamus.collective.data.GlobalVariables;
-import com.natamus.collective.functions.ItemFunctions;
-import com.natamus.collective.functions.TaskFunctions;
+import com.serilum.collective.data.GlobalVariables;
+import com.serilum.collective.functions.ItemFunctions;
+import com.serilum.collective.functions.TaskFunctions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;

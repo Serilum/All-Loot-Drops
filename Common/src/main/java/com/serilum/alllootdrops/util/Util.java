@@ -1,8 +1,8 @@
 package com.serilum.alllootdrops.util;
 
 import com.serilum.alllootdrops.config.ConfigHandler;
-import com.natamus.collective.data.GlobalVariables;
-import com.natamus.collective.functions.ConfigFunctions;
+import com.serilum.collective.data.GlobalVariables;
+import com.serilum.collective.functions.ConfigFunctions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;

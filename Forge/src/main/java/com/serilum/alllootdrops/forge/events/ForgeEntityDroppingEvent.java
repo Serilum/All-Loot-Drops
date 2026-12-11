@@ -1,7 +1,7 @@
 package com.serilum.alllootdrops.forge.events;
 
 import com.serilum.alllootdrops.events.EntityDroppingEvent;
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
