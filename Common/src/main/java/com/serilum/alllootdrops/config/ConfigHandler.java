@@ -25,7 +25,7 @@ public class ConfigHandler extends DuskConfig {
 			"Determines the amount of loot dropped by each mob."
 		));
 		configMetaData.put("lootingEnchantAffectsQuantity", Arrays.asList(
-			"If enabled, the looting enchant has a chance to increase the quantity of loot dropped. Per level a roll is done with the chance from 'lootingEnchantExtraQuantityChancePerLevel'. If the roll succeeds, 1 is added to the loot amount."
+			"If enabled, the looting enchant has a chance to increase the quantity of loot dropped. Per level a roll is done with the chance from 'lootingEnchantExtraQuantityChance'. If the roll succeeds, 1 is added to the loot amount. Items that don't stack are not affected."
 		));
 		configMetaData.put("lootingEnchantExtraQuantityChance", Arrays.asList(
 			"The chance a roll succeeds in adding 1 to the total loot amount."

@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="alllootdrops"
-version="4.1"
+version="4.2"
 displayName="All Loot Drops"
 displayURL="https://serilum.com/mod/all-loot-drops"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.alllootdrops]]
     modId="collective"
     mandatory=true
-    versionRange="[9.2,)"
+    versionRange="[9.13,)"
     ordering="NONE"
     side="BOTH"
 
