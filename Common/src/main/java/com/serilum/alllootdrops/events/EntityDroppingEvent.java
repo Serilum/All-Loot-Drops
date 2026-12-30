@@ -56,7 +56,8 @@ public class EntityDroppingEvent {
 			return;
 		}
 
-		int amount = ConfigHandler.lootQuantity;
+		int lootQuantity = ConfigHandler.lootQuantity;
+		int amount = lootQuantity;
 		if (ConfigHandler.lootingEnchantAffectsQuantity && killedByPlayer) {
 			int lootinglevel = EnchantmentHelper.getMobLooting((LivingEntity)source);
 			double increasechance = ConfigHandler.lootingEnchantExtraQuantityChance;
@@ -76,6 +77,11 @@ public class EntityDroppingEvent {
 			List<ItemEntity> freshItemEntities = Util.getFreshItemEntitiesAround(serverLevel, epos);
 
 			for (ItemStack dropStack : dropStacks) {
+				int dropAmount = finalAmount;
+				if (dropStack.getMaxStackSize() == 1) {
+					dropAmount = lootQuantity;
+				}
+
 				ItemStack replacementStack = dropStack;
 				List<ItemEntity> originalDrops = Util.getItemEntitiesWithItem(freshItemEntities, dropStack.getItem());
 				if (originalDrops.isEmpty() && wasOnFire) {
@@ -85,23 +91,16 @@ public class EntityDroppingEvent {
 					}
 				}
 
-				boolean keepOriginalDrop = false;
-				for (ItemEntity originalDrop : originalDrops) {
-					ItemStack originalStack = originalDrop.getItem();
-					replacementStack = originalStack;
-
-					if (ConfigHandler.keepOriginalLootQuantityIfHigher && originalStack.getCount() > finalAmount) {
-						keepOriginalDrop = true;
-						continue;
-					}
-					originalDrop.remove(Entity.RemovalReason.DISCARDED);
-				}
-
-				if (keepOriginalDrop) {
+				if (ConfigHandler.keepOriginalLootQuantityIfHigher && Util.hasStackAbove(originalDrops, dropAmount)) {
 					continue;
 				}
 
-				entity.spawnAtLocation(replacementStack.copyWithCount(finalAmount));
+				for (ItemEntity originalDrop : originalDrops) {
+					replacementStack = originalDrop.getItem();
+					originalDrop.remove(Entity.RemovalReason.DISCARDED);
+				}
+
+				Util.dropItems(entity, replacementStack, dropAmount);
 			}
 		}, 0);
 	}

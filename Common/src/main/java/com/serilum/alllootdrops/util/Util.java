@@ -47,7 +47,7 @@ public class Util {
 	public static List<ItemEntity> getFreshItemEntitiesAround(Level level, BlockPos pos) {
 		List<ItemEntity> freshItemEntities = new ArrayList<>();
 		for (Entity entity : level.getEntities(null, new AABB(pos.getX()-1, pos.getY()-1, pos.getZ()-1, pos.getX()+1, pos.getY()+1, pos.getZ()+1))) {
-			if (entity instanceof ItemEntity && entity.tickCount <= 1) {
+			if (entity instanceof ItemEntity && entity.tickCount <= 1 && !entity.getTags().contains(Reference.MOD_ID + ".added")) {
 				freshItemEntities.add((ItemEntity)entity);
 			}
 		}
@@ -62,6 +62,29 @@ public class Util {
 			}
 		}
 		return itemEntitiesWithItem;
+	}
+
+	public static boolean hasStackAbove(List<ItemEntity> itemEntities, int amount) {
+		for (ItemEntity itemEntity : itemEntities) {
+			if (itemEntity.getItem().getCount() > amount) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	public static void dropItems(Entity entity, ItemStack itemStack, int amount) {
+		int remainingAmount = amount;
+
+		while (remainingAmount > 0) {
+			int stackAmount = Math.min(remainingAmount, itemStack.getMaxStackSize());
+			ItemEntity addedDrop = entity.spawnAtLocation(itemStack.copyWithCount(stackAmount));
+			if (addedDrop != null) {
+				addedDrop.addTag(Reference.MOD_ID + ".added");
+			}
+			remainingAmount -= stackAmount;
+		}
 	}
 
 	public static ItemStack getSmeltedStack(ServerLevel serverLevel, ItemStack itemStack) {
